@@ -1,0 +1,46 @@
+<table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+  <thead class="bg-slate-100 text-left text-sm">
+    <tr>
+      <th class="p-3">SKU</th>
+      <th class="p-3">Metric</th>
+      <th class="p-3">Software</th>
+      <th class="p-3">Publisher</th>
+      <th class="p-3">Version</th>
+      <th class="p-3 text-right">Purchased</th>
+      <th class="p-3 text-right">Installs</th>
+      <th class="p-3 text-right">Delta</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr class="border-t {% if r.delta < 0 %}bg-red-50{% elif r.delta == 0 %}bg-yellow-50{% else %}bg-green-50{% endif %}">
+      <td class="p-3 font-medium">{{ r.sku }}</td>
+      <td class="p-3">{{ r.metric }}</td>
+      <td class="p-3">{{ r.type }} {{ r.edition }}</td>
+      <td class="p-3">{{ r.publisher }}</td>
+      <td class="p-3">{{ r.product_version or r.full_version }}</td>
+      <td class="p-3 text-right">{{ r.purchased }}</td>
+      <td class="p-3 text-right">{{ r.installs }}</td>
+      <td class="p-3 text-right font-semibold">{{ r.delta }}</td>
+    </tr>
+  {% endfor %}
+  {% if rows|length == 0 %}
+    <tr><td class="p-4 text-center text-slate-500" colspan="8">No results</td></tr>
+  {% endif %}
+  </tbody>
+</table>
+<div class="flex items-center justify-between mt-3 text-sm">
+  <div>Page {{ page }} / {{ pages }} — {{ total }} results</div>
+  <div class="space-x-2">
+    {% if has_prev %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/compliance?page={{ prev_page }}&page_size={{ page_size }}&q={{ q }}&metric={{ metric }}"
+            hx-target="#tbl">‹ Prev</button>
+    {% endif %}
+    {% if has_next %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/compliance?page={{ next_page }}&page_size={{ page_size }}&q={{ q }}&metric={{ metric }}"
+            hx-target="#tbl">Next ›</button>
+    {% endif %}
+  </div>
+</div>

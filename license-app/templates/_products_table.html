@@ -1,0 +1,40 @@
+<table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+  <thead class="bg-slate-100 text-left text-sm">
+    <tr>
+      <th class="p-3">Software</th>
+      <th class="p-3">Edition</th>
+      <th class="p-3">Publisher</th>
+      <th class="p-3">Version</th>
+      <th class="p-3 text-right">Installs</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr class="border-t">
+      <td class="p-3">{{ r.software }}</td>
+      <td class="p-3">{{ r.edition }}</td>
+      <td class="p-3">{{ r.publisher }}</td>
+      <td class="p-3">{{ r.product_version or r.full_version }}</td>
+      <td class="p-3 text-right font-semibold">{{ r.install_count }}</td>
+    </tr>
+    {% endfor %}
+    {% if rows|length == 0 %}
+    <tr><td class="p-4 text-center text-slate-500" colspan="5">No results</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+<div class="flex items-center justify-between mt-3 text-sm">
+  <div>Page {{ page }} / {{ pages }} — {{ total }} results</div>
+  <div class="space-x-2">
+    {% if has_prev %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/products?page={{ prev_page }}&page_size={{ page_size }}&q={{ q }}"
+            hx-target="#tbl">‹ Prev</button>
+    {% endif %}
+    {% if has_next %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/products?page={{ next_page }}&page_size={{ page_size }}&q={{ q }}"
+            hx-target="#tbl">Next ›</button>
+    {% endif %}
+  </div>
+</div>

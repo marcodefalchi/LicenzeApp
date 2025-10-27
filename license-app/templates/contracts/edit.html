@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+  <a href="/contracts" class="hover:underline">Contratti</a>
+  <span class="mx-2">/</span>
+  <a href="/contracts/{{ c.id }}" class="hover:underline">#{{ c.id }}</a>
+  <span class="mx-2">/</span>
+  <span class="text-slate-700">Modifica</span>
+</nav>
+
+<div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6 max-w-5xl">
+  <h1 class="text-2xl font-semibold mb-6">Modifica contratto</h1>
+
+  <form method="post" action="/contracts/{{ c.id }}/edit" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="text-sm text-slate-500">Numero contratto interno</label>
+      <input name="contract_number_int" value="{{ c.contract_number_int or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Fornitore</label>
+      <input name="supplier" value="{{ c.supplier or c.vendor or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Tipo contratto</label>
+      <input name="contract_type" value="{{ c.contract_type or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Importo totale (€)</label>
+      <input name="total_amount" value="{{ c.total_amount if c.total_amount is not none else '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Data inizio</label>
+      <input type="date" name="start_date" value="{{ c.start_date or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Data fine</label>
+      <input type="date" name="end_date" value="{{ c.end_date or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Riferimenti RUF</label>
+      <input name="ruf_ref" value="{{ c.ruf_ref or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">RUP</label>
+      <input name="rup" value="{{ c.rup or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">DEC</label>
+      <input name="dec" value="{{ c.dec or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Referente Inail</label>
+      <input name="inail_contact" value="{{ c.inail_contact or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Numero ordine di acquisto</label>
+      <input name="po_number" value="{{ c.po_number or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-500">Data ordine di acquisto</label>
+      <input type="date" name="po_date" value="{{ c.po_date or '' }}" class="w-full px-3 py-2 border rounded-xl" />
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="text-sm text-slate-500">Descrizione contratto</label>
+      <textarea name="description_ext" rows="3" class="w-full px-3 py-2 border rounded-xl">{{ c.description_ext or '' }}</textarea>
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="text-sm text-slate-500">Note</label>
+      <textarea name="note" rows="3" class="w-full px-3 py-2 border rounded-xl">{{ c.note or '' }}</textarea>
+    </div>
+
+    <div class="md:col-span-2 flex gap-3 pt-2">
+      <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800">Salva modifiche</button>
+      <a href="/contracts/{{ c.id }}" class="px-5 py-2.5 rounded-xl border hover:bg-slate-50">Annulla</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

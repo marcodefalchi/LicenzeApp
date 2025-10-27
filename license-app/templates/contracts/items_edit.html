@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+  <a href="/contracts" class="hover:underline">Contracts</a>
+  <span class="mx-2">/</span>
+  <a href="/contracts/{{ c.id }}" class="hover:underline">Contract #{{ c.id }}</a>
+  <span class="mx-2">/</span>
+  <span class="text-slate-700">Edit prodotti</span>
+</nav>
+
+<h1 class="text-2xl font-semibold mb-2">Contract #{{ c.id }} · Edit prodotti</h1>
+<p class="text-slate-500 mb-6">Vendor: <strong>{{ c.vendor }}</strong> · Periodo:
+  {% if c.start_date %}{{ c.start_date }}{% else %}—{% endif %} →
+  {% if c.end_date %}{{ c.end_date }}{% else %}—{% endif %}
+</p>
+
+<form method="post" action="/contracts/{{ c.id }}/items/edit" class="space-y-3">
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="px-3 py-2 text-left">Produttore</th>
+          <th class="px-3 py-2 text-left">Licenza</th>
+          <th class="px-3 py-2 text-left">Prodotto</th>
+          <th class="px-3 py-2 text-left">Metrica</th>
+          <th class="px-3 py-2 text-right">Q.tà</th>
+          <th class="px-3 py-2 text-right">Prezzo unit.</th>
+          <th class="px-3 py-2 text-right">Prezzo compl.</th>
+          <th class="px-3 py-2 text-left">Attivazione</th>
+          <th class="px-3 py-2 text-left">Scadenza</th>
+          <th class="px-3 py-2 text-center">∞</th>
+          <th class="px-3 py-2 text-left">Tipo / Manut.</th>
+          <th class="px-3 py-2 text-left">Servizio / Articolo</th>
+          <th class="px-3 py-2 text-left">Note</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for it in items %}
+        <tr class="align-top">
+          <td class="px-3 py-2">
+            <input type="hidden" name="row_id" value="{{ it.id }}">
+            <input name="producer" value="{{ it.producer }}" class="w-44 border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2">
+            <input name="license_name" value="{{ it.license_name }}" class="w-44 border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2">
+            <input name="product_name" value="{{ it.product_name }}" class="w-56 border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2">
+            <input name="metric" value="{{ it.metric }}" class="w-28 border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2 text-right">
+            <input name="quantity" value="{{ it.quantity or '' }}" class="w-24 border rounded-lg px-2 py-1 text-right">
+          </td>
+          <td class="px-3 py-2 text-right">
+            <input name="unit_price" value="{{ it.unit_price or '' }}" class="w-28 border rounded-lg px-2 py-1 text-right" placeholder="€ …">
+          </td>
+          <td class="px-3 py-2 text-right">
+            <input name="total_price" value="{{ it.total_price or '' }}" class="w-28 border rounded-lg px-2 py-1 text-right" placeholder="€ …">
+          </td>
+          <td class="px-3 py-2">
+            <input type="date" name="activation_date" value="{{ it.activation_date or '' }}" class="border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2">
+            <input type="date" name="expiry_date" value="{{ it.expiry_date or '' }}" class="border rounded-lg px-2 py-1">
+          </td>
+          <td class="px-3 py-2 text-center">
+            <input type="checkbox" name="expiry_is_unlimited" {% if it.expiry_is_unlimited %}checked{% endif %}>
+          </td>
+          <td class="px-3 py-2">
+            <input name="license_type" value="{{ it.license_type }}" class="w-40 border rounded-lg px-2 py-1" placeholder="Acquisto / …">
+            <div class="mt-1">
+              <input name="maintenance" value="{{ it.maintenance }}" class="w-40 border rounded-lg px-2 py-1" placeholder="perpetua / …">
+            </div>
+          </td>
+          <td class="px-3 py-2">
+            <input name="service_name" value="{{ it.service_name }}" class="w-40 border rounded-lg px-2 py-1" placeholder="Servizio">
+            <div class="mt-1">
+              <input name="article" value="{{ it.article }}" class="w-40 border rounded-lg px-2 py-1" placeholder="Articolo">
+            </div>
+          </td>
+          <td class="px-3 py-2">
+            <textarea name="notes" rows="2" class="w-64 border rounded-lg px-2 py-1">{{ it.notes }}</textarea>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex gap-3">
+    <a href="/contracts/{{ c.id }}" class="px-4 py-2 rounded-xl border hover:bg-slate-50">Annulla</a>
+    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+      Salva modifiche
+    </button>
+  </div>
+</form>
+
+{% endblock %}

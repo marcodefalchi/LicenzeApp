@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+  <a href="/skus" class="hover:underline">SKU</a>
+  <span class="mx-2">/</span>
+  <span class="text-slate-700">{{ s.sku_code }}</span>
+</nav>
+
+<div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6 max-w-2xl">
+  <h1 class="text-xl font-semibold mb-4">Edit SKU</h1>
+
+  <form method="post" action="/skus/{{ s.sku_code }}" class="space-y-4">
+    <div>
+      <label class="text-sm text-slate-600">SKU</label>
+      <input value="{{ s.sku_code }}" disabled
+             class="w-full px-3 py-2 border rounded-xl bg-slate-50">
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-600">Publisher</label>
+      <input name="publisher" value="{{ s.publisher }}"
+             class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-slate-600">Type</label>
+        <input name="type" value="{{ s.type or '' }}"
+               class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+      </div>
+      <div>
+        <label class="text-sm text-slate-600">Edition</label>
+        <input name="edition" value="{{ s.edition or '' }}"
+               class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+      </div>
+    </div>
+
+    <div class="pt-2 flex gap-2">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+        <!-- save -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.828a2 2 0 0 0-.586-1.414l-2.828-2.828A2 2 0 0 0 16.172 3H5Zm3 3h6v4H8V6Z"/>
+        </svg>
+        Save
+      </button>
+      <a href="/skus" class="px-4 py-2 rounded-xl border hover:bg-slate-50">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

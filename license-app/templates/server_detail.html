@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/servers" class="text-sm text-blue-700">← Back to servers</a>
+<h1 class="text-2xl font-semibold mt-2 mb-4">{{ server.name }}</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="bg-white rounded-2xl shadow p-5">
+    <h2 class="font-semibold mb-3">Hardware</h2>
+    <div class="grid grid-cols-3 gap-2 text-sm">
+      <div class="text-slate-500">OS</div><div class="col-span-2">{{ server.os or '-' }}</div>
+      <div class="text-slate-500">Vendor</div><div class="col-span-2">{{ server.vendor or '-' }}</div>
+      <div class="text-slate-500">Model</div><div class="col-span-2">{{ server.model or '-' }}</div>
+      <div class="text-slate-500">Virtual</div><div class="col-span-2">{{ 'Yes' if server.virtual else 'No' if server.virtual == False else '-' }}</div>
+      <div class="text-slate-500">RAM</div><div class="col-span-2">{{ server.ram_gb or '-' }}</div>
+      <div class="text-slate-500">CPU MHz</div><div class="col-span-2">{{ server.cpu_speed_mhz or '-' }}</div>
+      <div class="text-slate-500">IP</div><div class="col-span-2">{{ server.ip_address or '-' }}</div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow p-5">
+    <h2 class="font-semibold mb-3">Installed software</h2>
+    <div class="overflow-auto max-h-[28rem]">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-2 text-left">Software</th>
+            <th class="p-2 text-left">Edition</th>
+            <th class="p-2 text-left">Publisher</th>
+            <th class="p-2 text-left">Version</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sw %}
+          <tr class="border-t">
+            <td class="p-2">{{ s.type }}</td>
+            <td class="p-2">{{ s.edition }}</td>
+            <td class="p-2">{{ s.publisher }}</td>
+            <td class="p-2">{{ s.product_version or s.full_version }}</td>
+          </tr>
+          {% endfor %}
+          {% if sw|length == 0 %}
+          <tr><td colspan="4" class="p-3 text-center text-slate-500">No software found on this server</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# helper per formattare con separatore migliaia “.” #}
+{% macro n(x) -%}{{ "{:,}".format(x or 0).replace(",", ".") }}{%- endmacro %}
+
+<h1 class="text-3xl font-semibold mb-6">Dashboard</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+  <!-- Servers -->
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6">
+    <div class="text-sm text-slate-500 mb-1">Servers</div>
+    <div class="text-5xl font-extrabold tracking-tight text-slate-900">{{ n(hw_count) }}</div>
+  </div>
+
+  <!-- Products -->
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6">
+    <div class="text-sm text-slate-500 mb-1">Products</div>
+    <div class="text-5xl font-extrabold tracking-tight text-slate-900">{{ n(prod_count) }}</div>
+  </div>
+
+  <!-- Install links -->
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6">
+    <div class="text-sm text-slate-500 mb-1">Install links</div>
+    <div class="text-5xl font-extrabold tracking-tight text-slate-900">{{ n(rel_count) }}</div>
+  </div>
+
+  <!-- Contratti in scadenza -->
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6 lg:col-span-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-sm text-slate-500 mb-1">Contratti in scadenza (prossimi 12 mesi)</div>
+        <div class="text-5xl font-extrabold tracking-tight text-amber-700">{{ n(expiring_count) }}</div>
+      </div>
+      <a href="/contracts"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border hover:bg-slate-50">
+        <!-- view icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        Vai ai contratti
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<div class="mt-8 flex flex-wrap gap-3">
+  <a href="/servers" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800">Browse servers</a>
+  <a href="/products" class="px-5 py-2.5 rounded-xl bg-white border hover:bg-slate-50">Top products</a>
+  <a href="/contracts/new"
+     class="px-5 py-2.5 rounded-xl bg-green-600 text-white hover:bg-green-500 inline-flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    Inserisci contratto
+  </a>
+</div>
+
+{% endblock %}
+

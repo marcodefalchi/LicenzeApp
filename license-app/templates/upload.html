@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl font-semibold mb-4">Carica & allinea dati</h1>
+
+<!-- 1) Caricamento CSV nello staging -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+  <h2 class="text-lg font-semibold mb-3">1) Caricamento CSV nello staging</h2>
+
+  <form method="post" action="/upload" enctype="multipart/form-data"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm mb-1">Hardware CSV (hwinfo.csv)</label>
+      <input type="file" name="hw_file" accept=".csv,text/csv"
+             class="border rounded-xl px-3 py-2 w-full" />
+      <p class="text-xs text-slate-500 mt-1">
+        Colonne attese: device_name, serial, os, vendor, model, virtual
+      </p>
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1">Software CSV (swinfo.csv)</label>
+      <input type="file" name="sw_file" accept=".csv,text/csv"
+             class="border rounded-xl px-3 py-2 w-full" />
+      <p class="text-xs text-slate-500 mt-1">
+        Colonne attese: device_name, software, edition, publisher, product_version, full_version
+      </p>
+    </div>
+
+    <div class="md:col-span-2">
+      <button class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 text-white rounded-xl hover:bg-slate-700">
+        <span>⬆️</span><span>Carica CSV</span>
+      </button>
+    </div>
+  </form>
+
+  {% if log %}
+  <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+    <div class="font-semibold mb-1">Risultato caricamento</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+      <div><strong>Hardware CSV:</strong> {{ log.hw_count }} righe</div>
+      <div><strong>Software CSV:</strong> {{ log.sw_count }} righe</div>
+      <div><strong>Righe scartate:</strong> {{ log.skipped }}</div>
+    </div>
+    <div class="text-xs text-slate-500 mt-1">Timestamp: {{ log.timestamp }}</div>
+  </div>
+  {% endif %}
+
+  {% if error %}
+  <div class="mt-3 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
+    <div class="font-medium mb-1">Errore:</div>
+    <div>{{ error }}</div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- 2) Allinea Hardware -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+  <h2 class="text-lg font-semibold mb-3">2) Allinea Hardware (staging → core.hw)</h2>
+  <div class="flex items-center gap-3">
+    <form hx-post="/carica-hw" hx-target="#status-hw" hx-swap="innerHTML" class="inline">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 shadow"
+              hx-disabled-elt="this">
+        <span>🧩</span><span>Carica HW in core</span>
+      </button>
+    </form>
+    <div id="status-hw"></div>
+  </div>
+</section>
+
+<!-- 3) Allinea Software -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+  <h2 class="text-lg font-semibold mb-3">3) Allinea Software (staging → core.products)</h2>
+  <div class="flex items-center gap-3">
+    <form hx-post="/carica-sw" hx-target="#status-sw" hx-swap="innerHTML" class="inline">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 shadow"
+              hx-disabled-elt="this">
+        <span>📦</span><span>Carica SW in core</span>
+      </button>
+    </form>
+    <div id="status-sw"></div>
+  </div>
+</section>
+
+<!-- 4) Allinea Sistemi Operativi -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+  <h2 class="text-lg font-semibold mb-3">4) Allinea Sistemi Operativi (staging → core.os)</h2>
+  <div class="flex items-center gap-3">
+    <form hx-post="/carica-os" hx-target="#status-os" hx-swap="innerHTML" class="inline">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white hover:bg-sky-500 shadow"
+              hx-disabled-elt="this">
+        <span>🖥️</span><span>Carica OS in core</span>
+      </button>
+    </form>
+    <div id="status-os"></div>
+  </div>
+</section>
+
+<!-- 5) Ricalcolo Compliance -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+  <h2 class="text-lg font-semibold mb-3">5) Ricalcolo Compliance</h2>
+  <form hx-post="/recalc-compliance" hx-target="#status-compliance" hx-swap="innerHTML"
+        class="flex items-center gap-3">
+    <select name="mode" class="border rounded-xl px-3 py-2">
+      <option value="merge" selected>merge (predefinito)</option>
+      <option value="replace">replace</option>
+    </select>
+    <button type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 text-white hover:bg-amber-500 shadow"
+            hx-disabled-elt="this">
+      <span>🔁</span><span>Ricalcola</span>
+    </button>
+  </form>
+  <div id="status-compliance" class="mt-3"></div>
+</section>
+
+<!-- 6) Relazioni server ⇄ OS ⇄ prodotti -->
+<section class="rounded-2xl border border-slate-200 bg-white p-4">
+  <h2 class="text-lg font-semibold mb-3">6) Carica relazioni server ⇄ OS ⇄ prodotti</h2>
+  <div class="flex items-center gap-3">
+    <form hx-post="/carica-relazioni" hx-target="#status-rel" hx-swap="innerHTML" class="inline">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-fuchsia-600 text-white hover:bg-fuchsia-500 shadow"
+              hx-disabled-elt="this">
+        <span>🔗</span><span>Carica relazioni</span>
+      </button>
+    </form>
+    <div id="status-rel"></div>
+  </div>
+</section>
+
+{% endblock %}

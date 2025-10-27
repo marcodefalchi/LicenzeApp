@@ -1,0 +1,83 @@
+{% set f = c if c else form %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div>
+    <label class="text-sm text-slate-600">Numero contratto interno</label>
+    <input name="contract_number_int" value="{{ f.contract_number_int or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">Fornitore</label>
+    <input name="supplier" value="{{ f.supplier or '' }}" required
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-600">Tipo contratto</label>
+    <input name="contract_type" value="{{ f.contract_type or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">Importo totale (&euro;)</label>
+    <input name="total_amount" value="{{ f.total_amount or '' }}" placeholder="€ 20.853.688,80"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-600">Data inizio</label>
+    <input type="date" name="start_date" value="{{ f.start_date or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">Data fine</label>
+    <input type="date" name="end_date" value="{{ f.end_date or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-600">Riferimenti RUF</label>
+    <input name="ruf_ref" value="{{ f.ruf_ref or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">RUP</label>
+    <input name="rup" value="{{ f.rup or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-600">DEC</label>
+    <input name="dec" value="{{ f.dec or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">Referente Inail</label>
+    <input name="inail_contact" value="{{ f.inail_contact or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-600">Numero ordine di acquisto</label>
+    <input name="po_number" value="{{ f.po_number or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+  <div>
+    <label class="text-sm text-slate-600">Data ordine di acquisto</label>
+    <input type="date" name="po_date" value="{{ f.po_date or '' }}"
+           class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">
+  </div>
+
+  <div class="md:col-span-2">
+    <label class="text-sm text-slate-600">Descrizione contratto</label>
+    <textarea name="description_ext" rows="4"
+              class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">{{ f.description_ext or '' }}</textarea>
+  </div>
+
+  <!-- Campi legacy per compatibilità con le viste/lista -->
+  <input type="hidden" name="name"   value="{{ f.name or f.contract_number_int or '' }}">
+  <input type="hidden" name="vendor" value="{{ f.vendor or f.supplier or '' }}">
+  <div class="md:col-span-2">
+    <label class="text-sm text-slate-600">Note</label>
+    <textarea name="note" rows="3"
+              class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-300">{{ f.note or '' }}</textarea>
+  </div>
+</div>

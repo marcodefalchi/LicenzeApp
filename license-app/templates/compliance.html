@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "_compliance_controls.html" %}
+<h1 class="text-2xl font-semibold mb-4">License Compliance</h1>
+<form class="mb-4 flex flex-wrap items-center gap-2"
+      hx-get="/compliance" hx-target="#tbl" hx-trigger="change, keyup delay:300ms">
+  <input name="q" value="{{ q }}" type="search" placeholder="Filter SKU / Software / Publisher..."
+         class="w-full sm:w-96 border rounded-xl px-3 py-2"/>
+  <select name="metric" class="border rounded-xl px-3 py-2">
+    <option value="">Any metric</option>
+    <option value="PER_INSTALL" {{ 'selected' if metric=='PER_INSTALL' else '' }}>PER_INSTALL</option>
+    <option value="PER_CORE" {{ 'selected' if metric=='PER_CORE' else '' }}>PER_CORE</option>
+    <option value="PER_SERVER" {{ 'selected' if metric=='PER_SERVER' else '' }}>PER_SERVER</option>
+  </select>
+  <a class="px-3 py-2 border rounded-xl" href="/compliance/export.csv?q={{ q }}&metric={{ metric }}">Export CSV</a>
+</form>
+<div id="tbl">{% include "_compliance_table.html" %}</div>
+{% endblock %}

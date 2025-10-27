@@ -1,0 +1,23 @@
+<div class="mb-4 flex items-center gap-3">
+  <form hx-post="/recalc-compliance"
+        hx-target="#compliance-status"
+        hx-swap="innerHTML"
+        class="inline flex items-center gap-2">
+    <label class="text-sm text-slate-600">Modalità</label>
+    <select name="mode" class="border rounded-md px-2 py-1 text-sm">
+      <option value="merge" selected>MERGE (aggiorna)</option>
+      <option value="replace">REPLACE (sostituisci)</option>
+    </select>
+    <button type="submit"
+            class="px-3 py-1.5 rounded-md bg-slate-800 text-white hover:bg-slate-700">
+      ♻ Ricalcola compliance
+    </button>
+  </form>
+  <div id="compliance-status"
+       class="flex-1"
+       hx-get="/recalc-compliance"
+       hx-trigger="load"
+       hx-swap="innerHTML">
+    <!-- Stato caricato automaticamente al load -->
+  </div>
+</div>

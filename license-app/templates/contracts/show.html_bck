@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+  <a href="/contracts" class="hover:underline">Contracts</a>
+  <span class="mx-2">/</span>
+  <span class="text-slate-700">Contract #{{ c.id }}</span>
+</nav>
+
+<div class="flex items-center justify-between mb-4">
+  <div class="text-2xl font-semibold">{{ c.contract_number_int or c.name or ('Contract ' ~ c.id) }}</div>
+  <div class="flex gap-2">
+    <a href="/contracts/{{ c.id }}/edit" class="px-4 py-2 rounded-xl border hover:bg-slate-50">Edit contract</a>
+    <a href="/contracts/{{ c.id }}/items/new" class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500">Add items</a>
+    <a href="/contracts/{{ c.id }}/items/edit" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800">Bulk edit items</a>
+  </div>
+</div>
+
+<!-- Header completo del contratto -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">Supplier</div>
+    <div class="text-slate-900">{{ c.supplier or c.vendor or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">Contract number (internal)</div>
+    <div class="text-slate-900">{{ c.contract_number_int or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">Type</div>
+    <div class="text-slate-900">{{ c.contract_type or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">Period</div>
+    <div class="text-slate-900">
+      {{ c.start_date or '—' }} → {{ c.end_date or '—' }}
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5 md:col-span-2">
+    <div class="text-sm text-slate-500 mb-1">Description</div>
+    <div class="text-slate-900">{{ c.description_ext or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">Total amount</div>
+    <div class="text-slate-900">
+      {% if c.total_amount %}€ {{ "%.2f"|format(c.total_amount) }}{% else %}—{% endif %}
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">PO</div>
+    <div class="text-slate-900">
+      {{ c.po_number or '—' }}{% if c.po_date %} — {{ c.po_date }}{% endif %}
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">RUP</div>
+    <div class="text-slate-900">{{ c.rup or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">DEC</div>
+    <div class="text-slate-900">{{ c.dec or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">RUF Ref</div>
+    <div class="text-slate-900">{{ c.ruf_ref or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+    <div class="text-sm text-slate-500 mb-1">INAIL contact</div>
+    <div class="text-slate-900">{{ c.inail_contact or '—' }}</div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5 md:col-span-2">
+    <div class="text-sm text-slate-500 mb-1">Notes</div>
+    <div class="text-slate-900">{{ c.note or '—' }}</div>
+  </div>
+</div>
+
+<!-- Entitlements (SKU) dettagliati - SOLO colonne esistenti -->
+<div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5 mb-8">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-semibold">Entitlements</h2>
+    <div class="text-sm text-slate-500">Totale righe: {{ entitlements|length }}</div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="text-left text-slate-500">
+        <tr>
+          <th class="py-2 pr-4">SKU</th>
+          <th class="py-2 pr-4">Publisher</th>
+          <th class="py-2 pr-4">Type / Edition</th>
+          <th class="py-2 pr-4">Metric</th>
+          <th class="py-2 pr-4">Qty</th>
+          <th class="py-2 pr-4">Period</th>
+          <th class="py-2 pr-4">Status</th>
+        </tr>
+      </thead>
+      <tbody class="align-top">
+        {% for it in entitlements %}
+        <tr class="border-t">
+          <td class="py-2 pr-4 font-medium">{{ it.sku_code }}</td>
+          <td class="py-2 pr-4">
+            {% if it.publisher %}<span class="px-2 py-1 rounded bg-slate-100">{{ it.publisher }}</span>{% else %}—{% endif %}
+          </td>
+          <td class="py-2 pr-4">{{ it.type or '—' }}{% if it.edition %} <span class="text-slate-500">/</span> {{ it.edition }}{% endif %}</td>
+          <td class="py-2 pr-4">{{ it.metric or '—' }}</td>
+          <td class="py-2 pr-4">{{ it.qty or 0 }}</td>
+          <td class="py-2 pr-4">{{ it.start_date or '—' }} → {{ it.end_date or '—' }}</td>
+          <td class="py-2 pr-4">
+            {% if it.end_date and it.end_date < today %}
+              <span class="px-2 py-1 rounded bg-red-100 text-red-700">Expired</span>
+            {% elif it.start_date and it.start_date > today %}
+              <span class="px-2 py-1 rounded bg-amber-100 text-amber-700">Pending</span>
+            {% else %}
+              <span class="px-2 py-1 rounded bg-green-100 text-green-700">Active</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+        {% if entitlements|length == 0 %}
+        <tr><td colspan="7" class="py-4 text-slate-400">No entitlements.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Righe amministrative (contract_items) -->
+<div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-5">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-semibold">Administrative items</h2>
+    <div class="text-sm text-slate-500">
+      {% if sums %}Rows: {{ sums.admin_rows }} · Qty: {{ sums.admin_qty_total }} · Total: € {{ "%.2f"|format(sums.admin_amount_total) }}{% endif %}
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="text-left text-slate-500">
+        <tr>
+          <th class="py-2 pr-4">Producer</th>
+          <th class="py-2 pr-4">License</th>
+          <th class="py-2 pr-4">Product</th>
+          <th class="py-2 pr-4">Metric / Qty</th>
+          <th class="py-2 pr-4">Unit / Total</th>
+          <th class="py-2 pr-4">Activation → Expiry</th>
+          <th class="py-2 pr-4">Type / Maintenance</th>
+          <th class="py-2 pr-4">Service / Article</th>
+          <th class="py-2 pr-4">Notes</th>
+        </tr>
+      </thead>
+      <tbody class="align-top">
+        {% for r in items_admin %}
+        <tr class="border-t">
+          <td class="py-2 pr-4">{{ r.producer or '—' }}</td>
+          <td class="py-2 pr-4">
+            <div>{{ r.license_name or '—' }}</div>
+            {% if r.license_code %}<div class="text-xs text-slate-500">Code: {{ r.license_code }}</div>{% endif %}
+          </td>
+          <td class="py-2 pr-4">
+            <div>{{ r.product_name or '—' }}</div>
+            {% if r.product_code %}<div class="text-xs text-slate-500">Code: {{ r.product_code }}</div>{% endif %}
+          </td>
+          <td class="py-2 pr-4">{{ r.metric or '—' }}{% if r.quantity %} — {{ r.quantity }}{% endif %}</td>
+          <td class="py-2 pr-4">
+            {% if r.unit_price %}€ {{ "%.2f"|format(r.unit_price) }}{% else %}—{% endif %}
+            {% if r.total_price %}<div class="text-xs text-slate-500">Total: € {{ "%.2f"|format(r.total_price) }}</div>{% endif %}
+          </td>
+          <td class="py-2 pr-4">
+            {% if r.expiry_is_unlimited %}
+              <span class="px-2 py-1 rounded bg-green-100 text-green-700">Unlimited</span>
+            {% else %}
+              {{ r.activation_date or '—' }} → {{ r.expiry_date or '—' }}
+            {% endif %}
+          </td>
+          <td class="py-2 pr-4">{{ r.license_type or '—' }}{% if r.maintenance %}<div class="text-xs text-slate-500">{{ r.maintenance }}</div>{% endif %}</td>
+          <td class="py-2 pr-4">
+            {{ r.service_name or '—' }}
+            {% if r.article_code or r.article %}
+              <div class="text-xs text-slate-500">{{ r.article_code or '' }} {{ r.article or '' }}</div>
+            {% endif %}
+          </td>
+          <td class="py-2 pr-4">
+            {% if r.notes %}<div>{{ r.notes }}</div>{% endif %}
+            {% if r.component_notes %}<div class="text-xs text-slate-500">{{ r.component_notes }}</div>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+        {% if items_admin|length == 0 %}
+        <tr><td colspan="9" class="py-4 text-slate-400">No administrative items.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+  <a href="/contracts" class="hover:underline">Contratti</a>
+  <span class="mx-2">/</span>
+  <a href="/contracts/{{ contract_id }}" class="hover:underline">#{{ contract_id }}</a>
+  <span class="mx-2">/</span>
+  <span class="text-slate-700">Aggiungi licenze/articoli</span>
+</nav>
+
+<div class="bg-white rounded-2xl shadow ring-1 ring-slate-100 p-6 max-w-5xl">
+  <h1 class="text-2xl font-semibold mb-4">Licenze per contratto #{{ contract_id }}</h1>
+  <p class="text-slate-500 text-sm mb-6">
+    Inserisci una o più righe. Puoi duplicare con “Aggiungi riga”. Per scadenza illimitata scrivi <em>illimitata</em>.
+  </p>
+
+  <form method="post" action="/contracts/{{ contract_id }}/items" class="space-y-4" id="admin-items-form">
+    <!-- riga 1 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <input name="producer"         placeholder="Produttore (Oracle)" class="px-3 py-2 border rounded-xl" />
+      <input name="product_name"     placeholder="Prodotto (Oracle Enterprise Identity Services Suite)" class="px-3 py-2 border rounded-xl" />
+      <input name="license_code"     placeholder="Codice licenza" class="px-3 py-2 border rounded-xl" />
+      <input name="license_name"     placeholder="Licenza" class="px-3 py-2 border rounded-xl" />
+      <input name="product_code"     placeholder="Codice prodotto" class="px-3 py-2 border rounded-xl" />
+      <input name="metric"           placeholder="Metrica (CPU/Utente/Core)" class="px-3 py-2 border rounded-xl" />
+
+      <input name="quantity"         placeholder="Quantità (500)" class="px-3 py-2 border rounded-xl" />
+      <input name="unit_price"       placeholder="Prezzo unitario (€)" class="px-3 py-2 border rounded-xl" />
+      <input name="total_price"      placeholder="Prezzo complessivo (€ 2.340.318)" class="px-3 py-2 border rounded-xl" />
+
+      <input type="text" name="activation_date" placeholder="Attivazione (23/05/2024)" class="px-3 py-2 border rounded-xl" />
+      <input type="text" name="expiry_date"     placeholder="Scadenza o 'illimitata'" class="px-3 py-2 border rounded-xl" />
+      <input name="license_type"    placeholder="Tipo licenza (Acquisto)" class="px-3 py-2 border rounded-xl" />
+
+      <input name="maintenance"     placeholder="Manutenzione (perpetua)" class="px-3 py-2 border rounded-xl" />
+      <input name="service_name"    placeholder="Nome servizio (es. Acquisto Licenze)" class="px-3 py-2 border rounded-xl" />
+      <input name="article_code"    placeholder="Codice articolo (108007044)" class="px-3 py-2 border rounded-xl" />
+
+      <input name="article"         placeholder="Articolo (#N/D)" class="px-3 py-2 border rounded-xl" />
+      <input name="notes"           placeholder="NOTE" class="px-3 py-2 border rounded-xl md:col-span-2" />
+      <input name="component_notes" placeholder="NOTE su componente della fornitura" class="px-3 py-2 border rounded-xl md:col-span-3" />
+    </div>
+
+    <div class="pt-4 flex gap-3">
+      <button type="submit"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+        Salva righe
+      </button>
+      <a href="/contracts/{{ contract_id }}" class="px-5 py-2.5 rounded-xl border hover:bg-slate-50">Annulla</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

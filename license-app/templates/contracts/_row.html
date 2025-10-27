@@ -1,0 +1,30 @@
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-3 border rounded-xl p-3">
+  <!-- Blocco 1: identificativi -->
+  <input name="producer" class="w-full px-3 py-2 border rounded-xl" placeholder="Produttore (Oracle)">
+  <input name="product_name" class="w-full px-3 py-2 border rounded-xl lg:col-span-3"
+         placeholder="Prodotto (Oracle Enterprise Identity Services Suite)">
+
+  <input name="license_code" class="w-full px-3 py-2 border rounded-xl" placeholder="Codice licenza">
+  <input name="license_name" class="w-full px-3 py-2 border rounded-xl" placeholder="Licenza">
+  <input name="product_code" class="w-full px-3 py-2 border rounded-xl" placeholder="Codice prodotto">
+  <input name="metric" class="w-full px-3 py-2 border rounded-xl" placeholder="Metrica (CPU/Utente/Core)">
+
+  <!-- Blocco 2: quantità/prezzi -->
+  <input name="quantity" class="w-full px-3 py-2 border rounded-xl" placeholder="Quantità (500)">
+  <input name="unit_price" class="w-full px-3 py-2 border rounded-xl" placeholder="Prezzo unitario (€)">
+  <input name="total_price" class="w-full px-3 py-2 border rounded-xl" placeholder="Prezzo complessivo (€ 2.340.318,00)">
+  <input name="service_name" class="w-full px-3 py-2 border rounded-xl" placeholder="Nome servizio (es. Acquisto Licenze Hybrid ULA)">
+
+  <!-- Blocco 3: date e tipologie -->
+  <input name="activation_date" class="w-full px-3 py-2 border rounded-xl" placeholder="Attivazione (23/05/2024)">
+  <input name="expiry_date" class="w-full px-3 py-2 border rounded-xl" placeholder="Scadenza o 'illimitata'">
+  <input name="license_type" class="w-full px-3 py-2 border rounded-xl" placeholder="Tipo licenza (Acquisto)">
+  <input name="maintenance" class="w-full px-3 py-2 border rounded-xl" placeholder="Manutenzione (perpetua)">
+
+  <!-- Blocco 4: articoli e note -->
+  <input name="article_code" class="w-full px-3 py-2 border rounded-xl" placeholder="Codice articolo (108007044)">
+  <input name="article" class="w-full px-3 py-2 border rounded-xl" placeholder="Articolo (#N/D)">
+  <textarea name="notes" class="w-full px-3 py-2 border rounded-xl lg:col-span-2" rows="2" placeholder="NOTE"></textarea>
+  <textarea name="component_notes" class="w-full px-3 py-2 border rounded-xl lg:col-span-4" rows="2"
+            placeholder="NOTE su componente della fornitura"></textarea>
+</div>

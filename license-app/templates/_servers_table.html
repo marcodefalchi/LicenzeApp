@@ -1,0 +1,44 @@
+<table class="w-full bg-white rounded-2xl shadow overflow-hidden">
+  <thead class="bg-slate-100 text-left text-sm">
+    <tr>
+      <th class="p-3">Name</th>
+      <th class="p-3">OS</th>
+      <th class="p-3">Vendor</th>
+      <th class="p-3">Model</th>
+      <th class="p-3">RAM (GB)</th>
+      <th class="p-3">IP</th>
+      <th class="p-3"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr class="border-t">
+      <td class="p-3 font-medium">{{ r.name }}</td>
+      <td class="p-3">{{ r.os or '' }}</td>
+      <td class="p-3">{{ r.vendor or '' }}</td>
+      <td class="p-3">{{ r.model or '' }}</td>
+      <td class="p-3">{{ r.ram_gb or '' }}</td>
+      <td class="p-3">{{ r.ip_address or '' }}</td>
+      <td class="p-3 text-right"><a class="text-blue-700 hover:underline" href="/servers/{{ r.name }}">Details</a></td>
+    </tr>
+    {% endfor %}
+    {% if rows|length == 0 %}
+    <tr><td class="p-4 text-center text-slate-500" colspan="7">No results</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+<div class="flex items-center justify-between mt-3 text-sm">
+  <div>Page {{ page }} / {{ pages }} — {{ total }} results</div>
+  <div class="space-x-2">
+    {% if has_prev %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/servers?page={{ prev_page }}&page_size={{ page_size }}&q={{ q }}"
+            hx-target="#tbl">‹ Prev</button>
+    {% endif %}
+    {% if has_next %}
+    <button class="px-3 py-1 border rounded-lg"
+            hx-get="/servers?page={{ next_page }}&page_size={{ page_size }}&q={{ q }}"
+            hx-target="#tbl">Next ›</button>
+    {% endif %}
+  </div>
+</div>

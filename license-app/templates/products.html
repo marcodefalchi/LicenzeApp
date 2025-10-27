@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Products</h1>
+<div class="mb-4 flex items-center gap-2">
+  <input id="q" name="q" value="{{ q }}" type="search" placeholder="Search software/publisher..."
+         class="w-full sm:w-96 border rounded-xl px-3 py-2"
+         hx-get="/products" hx-target="#tbl" hx-trigger="keyup changed delay:300ms" />
+  <a class="px-3 py-2 border rounded-xl" href="/products/export.csv?q={{ q }}">Export CSV</a>
+</div>
+<div id="tbl">
+  {% include "_products_table.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl">
+  <h1 class="text-2xl font-semibold mb-4">Modifica utente — {{ u.username }}</h1>
+
+  {% if errors %}
+    <div class="mb-4 rounded-lg border border-red-200 bg-red-50 text-red-800 p-3 text-sm">
+      <ul class="list-disc list-inside">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  <!-- Update dati + ruolo -->
+  <form method="post" action="/users/{{ u.id }}/edit" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nome completo</label>
+      <input name="full_name" value="{{ u.full_name or '' }}"
+             class="w-full rounded-md border-slate-300 focus:border-slate-400 focus:ring-0" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Email</label>
+      <input type="email" name="email" value="{{ u.email or '' }}"
+             class="w-full rounded-md border-slate-300 focus:border-slate-400 focus:ring-0" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Ruolo</label>
+      <select name="role_id" class="w-full rounded-md border-slate-300 bg-white focus:border-slate-400 focus:ring-0">
+        {% for r in roles %}
+	  <option value="{{ r.id }}" {% if selected_role_id == r.id %}selected{% endif %}>{{ r.name }} — {{ r.description }}</option>
+
+
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <input id="is_active" type="checkbox" name="is_active" value="true"
+             {% if u.is_active %}checked{% endif %}
+             class="rounded border-slate-300 text-slate-700 focus:ring-0" />
+      <label for="is_active" class="text-sm">Attivo</label>
+    </div>
+
+    <div class="pt-2 flex items-center gap-2">
+      <button class="px-4 py-2 rounded-md bg-slate-900 text-white hover:bg-slate-800">Salva</button>
+      <a href="/users" class="text-sm text-slate-600 hover:underline">Annulla</a>
+    </div>
+  </form>
+
+  <!-- Reset password -->
+  <div class="mt-8 p-4 border border-slate-200 rounded-lg bg-white">
+    <h2 class="font-semibold mb-3">Reset password</h2>
+    <form method="post" action="/users/{{ u.id }}/password" class="flex items-center gap-2">
+      <input type="password" name="password" placeholder="Nuova password"
+             class="flex-1 rounded-md border-slate-300 focus:border-slate-400 focus:ring-0" required />
+      <button class="px-3 py-2 rounded-md border bg-white text-slate-700 border-slate-200 hover:bg-slate-100">Aggiorna</button>
+    </form>
+  </div>
+
+  <!-- Delete -->
+  <div class="mt-6">
+    <form method="post" action="/users/{{ u.id }}/delete" onsubmit="return confirm('Eliminare definitivamente questo utente?');">
+      <button class="px-3 py-2 rounded-md bg-red-600 text-white hover:bg-red-500">Elimina utente</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
